@@ -3,9 +3,9 @@ provider "aws" {
 }
 
 resource "aws_vpc" "tf-aws_vpc" {
-  cidr_block = var.vpc_cidr
+  cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
-  enable_dns_support = true
+  enable_dns_support   = true
 
   tags = {
     name = "demo-vpc"
@@ -78,7 +78,7 @@ data "aws_ami" "ubuntu" {
   filter {
     name   = "free-tier-eligible"
     values = ["true"]
-}
+  }
 }
 
 resource "aws_instance" "terra-demo-tf" {
@@ -121,10 +121,10 @@ resource "aws_eip_association" "web_server" {
 
 terraform {
   backend "s3" {
-    bucket = "demo-assessment-bucket-2026"
-    key = "terraform.tfstate"
-    region = "us-east-1"
-    encrypt = true
+    bucket       = "demo-assessment-bucket-2026"
+    key          = "terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
     use_lockfile = true
 
   }

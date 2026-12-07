@@ -25,10 +25,10 @@ variable "private_subnet_cidr" {
 
 variable "my_ip" {
   description = "my ip"
-  default = "0.0.0.0/0"
+  default     = "0.0.0.0/0"
 }
 
 variable "public_ip" {
   description = "elastic public ip"
-  default = "3.85.158.103"
+  default     = "3.85.158.103"
 }
