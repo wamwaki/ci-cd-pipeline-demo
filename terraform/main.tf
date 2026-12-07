@@ -87,7 +87,7 @@ data "aws_ami" "amazon_linux" {
 }
 
 resource "aws_instance" "terra-demo-tf" {
-  ami           = data.aws_ami.ubuntu.id
+  ami           = data.aws_ami.amazon_linux.id
   instance_type = "t3.micro"
 
   subnet_id = aws_subnet.public.id
