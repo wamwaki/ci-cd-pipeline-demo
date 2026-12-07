@@ -107,7 +107,7 @@ resource "aws_instance" "terra-demo-tf" {
     systemctl enable httpd
     systemctl start httpd
 
-    echo "<h1>Hello from EC2 instance. This is the 3rd task completed with a pipeline in task 6.</h1>" > /var/www/html/index.html
+    echo "<h1>Hello from EC2 instance. This is the 3rd task completed using a pipeline in task 6.</h1>" > /var/www/html/index.html
   EOF
 
   tags = {
