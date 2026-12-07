@@ -69,7 +69,7 @@ resource "aws_security_group" "terra-demo-sg" {
 }
 
 
-data "aws_ami" "ubuntu" {
+data "aws_ami" "amazon_linux" {
   most_recent = true
 
   owners = ["099720109477"]
