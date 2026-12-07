@@ -79,6 +79,11 @@ data "aws_ami" "ubuntu" {
     name   = "free-tier-eligible"
     values = ["true"]
   }
+
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+}
 }
 
 resource "aws_instance" "terra-demo-tf" {
