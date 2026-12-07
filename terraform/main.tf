@@ -115,6 +115,25 @@ resource "aws_instance" "terra-demo-tf" {
   }
 }
 
+resource "aws_internet_gateway" "demo-igw" {
+  vpc_id = aws_vpc.tf-aws_vpc.id
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.tf-aws_vpc.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.demo-igw.id
+  }
+
+}
+
+resource "aws_route_table_association" "public" {
+  subnet_id      = aws_subnet.public.id
+  route_table_id = aws_route_table.public.id
+}
+
 data "aws_eip" "company" {
   public_ip = var.public_ip
 }
@@ -122,6 +141,11 @@ data "aws_eip" "company" {
 resource "aws_eip_association" "web_server" {
   instance_id   = aws_instance.terra-demo-tf.id
   allocation_id = data.aws_eip.company.id
+
+  depends_on = [
+    aws_internet_gateway.demo-igw,
+    aws_route_table_association.public
+  ]
 }
 
 terraform {
