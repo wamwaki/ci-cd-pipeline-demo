@@ -25,7 +25,7 @@ variable "private_subnet_cidr" {
 
 variable "my_ip" {
   description = "my ip"
-  default     = "192.168.100.235"
+  default     = "192.168.100.235/32"
 }
 
 variable "public_ip" {
